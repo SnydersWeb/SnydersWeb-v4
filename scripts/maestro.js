@@ -65,7 +65,7 @@ class Maestro {
 
     async iosRequestPermission() {
         try {
-            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+            if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') {
                 // iOS 13+ – explicit user gesture needed
                 const response = await DeviceOrientationEvent.requestPermission();
                 if (response === 'granted') {
@@ -79,7 +79,7 @@ class Maestro {
         } catch(err) {}
 
         try {
-            if (typeof DeviceMotionEvent.requestPermission === 'function') {
+            if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function') {
                 // iOS 13+ – explicit user gesture needed
                 const response = await DeviceMotionEvent.requestPermission();
                 if (response === 'granted') {
@@ -156,8 +156,8 @@ class Maestro {
                 await this.iosRequestPermission();
             };
 
-            if (typeof DeviceMotionEvent.requestPermission === 'function' ||
-                typeof DeviceOrientationEvent.requestPermission === 'function') {
+            if ((window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function') ||
+                (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function')) {
                 this.mainContainer.addEventListener('click', requestPermissions, { once: true });
                 this.mainContainer.addEventListener('touchstart', requestPermissions, { once: true, passive: false });
             } else {

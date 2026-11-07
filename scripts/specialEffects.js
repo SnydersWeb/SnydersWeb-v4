@@ -21,7 +21,6 @@ const specialEffects = {
 
         //Variables used for background manipulation
         this.lerpEase = 0.4;
-        this.mainContainer = null;
         this.mainContainerInfo = null;
         this.lastStableGamma = 0; 
         
