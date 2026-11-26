@@ -45,8 +45,8 @@ try {
     ];
 
     // 5. Send email via HostGator local MTA
-    $result = mail($to, $subject, $body, $headers);
-
+    $result = mail($to, $subject, $body, $headers, '-f contactForm@SnydersWeb.com');
+    
     if ($result) {
         echo json_encode(['status' => 'Message successfully sent!', 'result' => 1]);
     } else {
